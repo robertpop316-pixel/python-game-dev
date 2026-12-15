@@ -1,0 +1,15 @@
+import pgzrun
+import random
+TITLE = "Shoot the alien"
+WIDTH = 500
+HEIGHT = 500
+alien = Actor("python_alien_image")
+msg = ""
+def draw():
+    screen.clear()
+    alien.draw()
+    screen.draw.text(msg, center = (250,15),fontsize=30, color = "red")
+
+
+
+
