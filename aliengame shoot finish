@@ -1,0 +1,25 @@
+import pgzrun
+import random
+TITLE = "Shoot the alien"
+WIDTH = 500
+HEIGHT = 500
+alien = Actor("alien")
+msg = ""
+def draw():
+    screen.clear()
+    alien.draw()
+    screen.draw.text(msg, center = (250,15),fontsize=30, color = "red")
+
+def place_alien():
+    alien.x = random.randint(100,WIDTH-100)
+    alien.y = random.randint(100, HEIGHT-100)
+def on_mouse_down(pos):
+    global msg
+    if alien.collidepoint(pos):
+        msg = "good shot!"
+        place_alien()
+    else:
+        msg = "you missed the shot"
+place_alien()
+pgzrun.go()
+    
